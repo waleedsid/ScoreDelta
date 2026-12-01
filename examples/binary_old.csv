@@ -1,0 +1,4 @@
+case_id,actual,prediction
+a,0,0.2
+b,1,0.8
+c,1,0.4

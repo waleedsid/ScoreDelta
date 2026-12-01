@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScoreDelta evaluation comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#182639;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 22px}header{background:linear-gradient(115deg,#17263d,#403366);color:white;border-radius:24px;padding:32px}
+h1{margin:0;font-size:clamp(32px,5vw,52px)}h2{font-size:23px;margin:0 0 16px}p{margin:10px 0}.eyebrow{color:#94ece4;letter-spacing:.1em;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}.card,section{background:white;border-radius:18px;padding:24px;box-shadow:0 5px 22px #17263d08}
+.value{font-size:34px;font-weight:750}.muted{color:#526276}section{margin:20px 0}table{border-collapse:collapse;width:100%}th,td{padding:12px 5px;border-bottom:1px solid #e4e9f1;text-align:left}td{text-align:right;font-variant-numeric:tabular-nums}th{font-weight:500}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:720px;height:auto}svg text{font:14px system-ui;fill:#182639}.tag{display:inline-block;border:1px solid #d8dfe9;border-radius:20px;padding:5px 12px;margin:4px}footer{color:#526276;font-size:14px}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.scroll{display:none}main{padding:14px}header,section,.card{padding:20px}}
+</style><main>
+<header><p class="eyebrow">SCOREDELTA · LOCAL EVALUATION ACCOUNTING</p><h1>What changed the score?</h1>
+<p>MAE comparison. Lower loss is better. Negative terms below lower the reported loss.</p>
+<p><b>Synthetic demo.</b> These invented cases illustrate known changes, not real model performance.</p></header>
+<div class="cards"><div class="card"><div class="muted">Old full snapshot</div><div class="value">6</div><div>4 cases</div></div>
+<div class="card"><div class="muted">New full snapshot</div><div class="value">1</div><div>4 cases</div></div>
+<div class="card"><div class="muted">Reported loss change</div><div class="value">-5</div><div>New minus old</div></div></div>
+<section><h2>First, check the shared population</h2>
+<span class="tag">3 shared IDs</span><span class="tag">1 removed</span><span class="tag">1 added</span>
+<p>Shared cases cover 75.0% of the old snapshot and 75.0% of the new snapshot.</p>
+<p class="muted">2 shared cases have revised labels. 3 have changed predictions.</p></section>
+<section><h2>Reconcile the movement</h2><div class="scroll"><svg viewBox="0 0 740 280" role="img" aria-label="Four accounting components of the score change"><line x1="500" y1="16" x2="500" y2="254" stroke="#a7b1c1"/><text x="8" y="44">Old population → shared cases</text><rect x="350.000" y="28" width="150.000" height="24" rx="4" fill="#087f8c"/><text x="720" y="45" text-anchor="end">-2</text><text x="8" y="106">Prediction changes on shared cases</text><rect x="350.000" y="90" width="150.000" height="24" rx="4" fill="#087f8c"/><text x="720" y="107" text-anchor="end">-2</text><text x="8" y="168">Label revisions on shared cases</text><rect x="450.000" y="152" width="50.000" height="24" rx="4" fill="#087f8c"/><text x="720" y="169" text-anchor="end">-0.666667</text><text x="8" y="230">Shared cases → new population</text><rect x="475.000" y="214" width="25.000" height="24" rx="4" fill="#087f8c"/><text x="720" y="231" text-anchor="end">-0.333333</text></svg></div>
+<table><thead><tr><th>Component</th><td>Change in loss</td></tr></thead><tbody><tr><th>Old population → shared cases</th><td>-2</td></tr><tr><th>Prediction changes on shared cases</th><td>-2</td></tr><tr><th>Label revisions on shared cases</th><td>-0.66666667</td></tr><tr><th>Shared cases → new population</th><td>-0.33333333</td></tr></tbody>
+<tfoot><tr><th>Sum of components</th><td>-5</td></tr></tfoot></table></section>
+<section><h2>How to read this</h2><ul><li>Accounting decomposition, not causal attribution or a significance test.</li><li>Prediction and label terms average both change orders on shared IDs.</li><li>Population terms use shared cases as the reference; another reference can allocate them differently.</li><li>Stable IDs, comparable units and target meaning are supplied by the caller, not verified here.</li><li>A clean comparison does not prove absence of training leakage or correctness of labels.</li></ul>
+<p>Prediction changes can also reflect changed features, preprocessing or postprocessing. This tool does not identify which code or model caused them.</p>
+<p class="muted">No targets or predictions are included in this report. Case IDs are excluded by default. Aggregate results can still be sensitive; review before sharing.</p></section>
+<footer>Computed locally from your snapshots. No network requests, telemetry, scripts or external assets are required to open this report.</footer>
+</main></html>

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "metric": "mae",
+  "direction": "lower_is_better",
+  "counts": {
+    "old": 4,
+    "new": 4,
+    "shared": 3,
+    "removed": 1,
+    "added": 1,
+    "revised_labels_on_shared": 2,
+    "changed_predictions_on_shared": 3
+  },
+  "scores": {
+    "old_full": 6.0,
+    "new_full": 1.0,
+    "delta": -5.0,
+    "shared_old_labels_old_predictions": 4.0,
+    "shared_old_labels_new_predictions": 1.3333333333333333,
+    "shared_new_labels_old_predictions": 2.6666666666666665,
+    "shared_new_labels_new_predictions": 1.3333333333333333
+  },
+  "components": {
+    "old_population_to_shared": -2.0,
+    "prediction_changes_on_shared": -2.0,
+    "label_changes_on_shared": -0.6666666666666667,
+    "shared_to_new_population": -0.33333333333333326
+  },
+  "reconciled_delta": -5.0,
+  "interpretation": [
+    "Accounting decomposition, not causal attribution or a significance test.",
+    "Prediction and label terms average both change orders on shared IDs.",
+    "Population terms use shared cases as the reference; another reference can allocate them differently.",
+    "Stable IDs, comparable units and target meaning are supplied by the caller, not verified here.",
+    "A clean comparison does not prove absence of training leakage or correctness of labels."
+  ],
+  "case_ids_included": false,
+  "demo": "Synthetic examples with known changes; no customer or benchmark evidence."
+}
