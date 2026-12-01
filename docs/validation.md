@@ -27,7 +27,9 @@ The generated demo HTML was opened in a fresh headless Chrome context and inspec
 
 ## Publication status
 
-The user supplied the empty public repository [waleedsid/ScoreDelta](https://github.com/waleedsid/ScoreDelta) for publication. The supplied workflow is configured for Linux and Windows with Python 3.10 and 3.12. Hosted CI is pending this publication and must be inspected before declaring the release complete. Python 3.10 compatibility is configured but not locally executed.
+Published to [waleedsid/ScoreDelta](https://github.com/waleedsid/ScoreDelta) in implementation commit [85039dd](https://github.com/waleedsid/ScoreDelta/commit/85039dd57e0901943f6e464ea10a2e74cf109a66). All 21 published file hashes independently matched the reviewed local files, with no extra files.
+
+[GitHub Actions run 46749905543](https://github.com/waleedsid/ScoreDelta/actions/runs/46749905543) completed successfully on December 1, 2026. All four jobs passed on Ubuntu and Windows with Python 3.10 and 3.12. Each job passed all 30 tests with no skips, including the hard link protection test that the local filesystem could not run. Each job also installed the package, ran the synthetic demo and verified the installed command and benchmark change guard from a separate temporary directory. These are actual executed hosted checks.
 
 ## Limits and learning
 
